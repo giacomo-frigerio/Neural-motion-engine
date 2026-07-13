@@ -1,0 +1,273 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #ffffff;
+  background: #01030a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 56% 45%, rgba(40, 61, 157, 0.24), transparent 36%),
+    radial-gradient(circle at 74% 34%, rgba(155, 55, 255, 0.13), transparent 28%),
+    #01030a;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.app-shell::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(1, 3, 10, 0.72), transparent 46%),
+    linear-gradient(0deg, rgba(1, 3, 10, 0.35), transparent 40%);
+  pointer-events: none;
+  content: "";
+}
+
+.neural-canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: crosshair;
+}
+
+.loading-screen {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  place-items: center;
+  color: rgba(220, 249, 255, 0.72);
+  background: #01030a;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero-overlay {
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(2rem, 8vh, 6rem);
+  left: clamp(1.5rem, 6vw, 6rem);
+  width: min(48rem, calc(100vw - 3rem));
+  pointer-events: none;
+}
+
+.hero-kicker {
+  margin: 0 0 1.1rem;
+  color: #79f4ff;
+  font-size: clamp(0.67rem, 0.8vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 0 1.5rem rgba(89, 225, 255, 0.9);
+}
+
+.hero-overlay h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(4.2rem, 9.4vw, 9.2rem);
+  font-weight: 820;
+  letter-spacing: -0.085em;
+  line-height: 0.84;
+  text-wrap: balance;
+  text-shadow:
+    0 0 2rem rgba(69, 209, 255, 0.28),
+    0 0 5rem rgba(138, 63, 255, 0.17);
+}
+
+.hero-overlay h1 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(110deg, #ffffff, #77efff 38%, #c982ff 85%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero-description {
+  max-width: 34rem;
+  margin: 1.8rem 0 0;
+  color: rgba(229, 243, 255, 0.66);
+  font-size: clamp(0.95rem, 1.25vw, 1.16rem);
+  line-height: 1.68;
+}
+
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+  color: rgba(189, 237, 245, 0.58);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: #70f6ff;
+  box-shadow: 0 0 1rem #70f6ff;
+  animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+.interaction-hint {
+  position: absolute;
+  z-index: 5;
+  top: clamp(1.5rem, 5vh, 4rem);
+  right: clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.82rem 1.05rem;
+  border: 1px solid rgba(111, 241, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(222, 250, 255, 0.78);
+  background: rgba(3, 8, 24, 0.36);
+  box-shadow:
+    inset 0 0 1.8rem rgba(88, 223, 255, 0.05),
+    0 0 2.8rem rgba(88, 223, 255, 0.07);
+  backdrop-filter: blur(1rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+  pointer-events: none;
+}
+
+.interaction-hint.is-hidden {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.mouse-symbol {
+  position: relative;
+  width: 0.9rem;
+  height: 1.3rem;
+  border: 1px solid rgba(119, 243, 255, 0.72);
+  border-radius: 999px;
+}
+
+.mouse-symbol::before {
+  position: absolute;
+  top: 0.22rem;
+  left: 50%;
+  width: 0.12rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: #7cf4ff;
+  transform: translateX(-50%);
+  content: "";
+  animation: mouseWheel 1.4s ease-in-out infinite;
+}
+
+.corner-frame {
+  position: absolute;
+  z-index: 4;
+  width: 4rem;
+  height: 4rem;
+  border-color: rgba(113, 235, 255, 0.2);
+  pointer-events: none;
+}
+
+.corner-frame--top {
+  top: 1.2rem;
+  left: 1.2rem;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-frame--bottom {
+  right: 1.2rem;
+  bottom: 1.2rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes mouseWheel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0.35rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-overlay {
+    bottom: 2rem;
+  }
+
+  .hero-overlay h1 {
+    font-size: clamp(3.9rem, 18vw, 6rem);
+  }
+
+  .hero-description {
+    max-width: 28rem;
+    font-size: 0.9rem;
+  }
+
+  .interaction-hint {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .mouse-symbol::before {
+    animation: none;
+  }
+}
